@@ -1,0 +1,76 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  BASE_URL: /${{ github.event.repository.name }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Verify no internal-visibility pages in public repo
+        run: |
+          python3 - <<'EOF'
+          import re, sys
+          from pathlib import Path
+
+          bad = []
+          for p in Path("docs").rglob("*.md"):
+              if "_templates" in p.parts:
+                  continue
+              text = p.read_text(encoding="utf-8")
+              m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+              if m and re.search(r"^\s*visibility\s*:\s*['\"]?internal['\"]?(\s|$|#)", m.group(1), re.M):
+                  bad.append(str(p))
+
+          if bad:
+              print("ERROR: visibility: internal files must not be committed to the public repo:", bad)
+              sys.exit(1)
+          print("Security boundary check passed.")
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - name: Install MyST CLI
+        run: npm install -g mystmd
+
+      - name: Build HTML site
+        run: myst build --html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_build/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

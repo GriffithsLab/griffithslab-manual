@@ -1,0 +1,62 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  title: The Griffiths Lab Manual
+  subtitle: Culture, workflows, and practical reference for the Whole-Brain Modelling Group
+  github: https://github.com/GriffithsLab/griffithslab-manual
+  exclude:
+    - README.md
+    - AGENTS.md
+    - INTERNAL_STRUCTURE.md
+    - docs/_templates
+    - internal
+  toc:
+    - file: docs/index.md
+    - title: Culture
+      children:
+        - file: docs/culture/values.md
+        - file: docs/culture/communication.md
+        - file: docs/culture/authorship.md
+        - file: docs/culture/wellbeing.md
+    - title: Roles & Expectations
+      children:
+        - file: docs/roles-and-expectations/pi-expectations.md
+        - file: docs/roles-and-expectations/postdocs.md
+        - file: docs/roles-and-expectations/phd-students.md
+        - file: docs/roles-and-expectations/msc-students.md
+        - file: docs/roles-and-expectations/undergrads-and-ras.md
+    - title: Onboarding
+      children:
+        - file: docs/onboarding/first-week.md
+        - file: docs/onboarding/accounts-and-access.md
+        - file: docs/onboarding/offboarding.md
+    - title: Workflows
+      children:
+        - file: docs/workflows/computing-stack.md
+        - file: docs/workflows/hpc-and-compute.md
+        - file: docs/workflows/data-management.md
+        - file: docs/workflows/writing-and-publishing.md
+    - title: Research
+      children:
+        - file: docs/research/whole-brain-modelling.md
+        - file: docs/research/neuroimaging-and-ephys.md
+        - file: docs/research/reading-list.md
+    - title: Rhythms
+      children:
+        - file: docs/rhythms/annual-calendar.md
+        - file: docs/rhythms/lab-meetings.md
+        - file: docs/rhythms/conferences-and-travel.md
+    - title: For Applicants
+      children:
+        - file: docs/for-applicants/how-to-apply.md
+        - file: docs/for-applicants/what-we-look-for.md
+        - file: docs/for-applicants/funding-and-fellowships.md
+        - file: docs/for-applicants/interview-process.md
+    - title: Contributing
+      children:
+        - file: docs/contributing/how-to-edit.md
+site:
+  template: book-theme
+  title: The Griffiths Lab Manual
+  options:
+    logo_text: The Griffiths Lab Manual
