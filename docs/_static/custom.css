@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   The Griffiths Lab Manual — Custom MyST book-theme styling
+   Deep teal-slate neuroscience palette with full light & dark mode support
+   ========================================================================== */
+
+:root {
+  --myst-color-primary: #0f766e;
+  --myst-color-primary-hover: #115e59;
+  --myst-color-link: #0f766e;
+  --myst-color-link-hover: #0d9488;
+  --myst-color-link-underline: #5eead4;
+  --myst-color-active: #0f766e;
+  --myst-color-active-bg: #14b8a624;
+  --myst-color-active-surface: #f0fdfa;
+  --myst-color-focus-ring: #0d9488;
+  --myst-color-focus-outline: #99f6e4;
+  --myst-color-accent-text: #115e59;
+  --myst-color-accent-surface: #f0fdfa;
+  --myst-color-accent-surface-border: #99f6e4;
+  --myst-color-accent-surface-text: #115e59;
+
+  --myst-color-bg: #fcfdfd;
+  --myst-color-bg-secondary: #f4f7f8;
+  --myst-color-surface: #eef3f5;
+  --myst-color-surface-hover: #e2eaee;
+  --myst-color-text: #0f172a;
+  --myst-color-text-secondary: #475569;
+  --myst-color-text-tertiary: #64748b;
+  --myst-color-prose-body: #334155;
+  --myst-color-border: #e2e8f0;
+  --myst-color-border-strong: #cbd5e1;
+  --myst-color-inverse-bg: #0f766e;
+  --myst-color-inverse-text: #ffffff;
+  --myst-color-code: #9d174d;
+
+  --myst-color-info: #0284c7;
+  --myst-color-info-bg: #f0f9ff;
+  --myst-color-info-text: #0369a1;
+  --myst-color-tip: #0f766e;
+  --myst-color-tip-bg: #f0fdfa;
+  --myst-color-tip-text: #0f766e;
+}
+
+.dark {
+  --myst-color-primary: #2dd4bf;
+  --myst-color-primary-hover: #5eead4;
+  --myst-color-link: #2dd4bf;
+  --myst-color-link-hover: #5eead4;
+  --myst-color-link-underline: #0f766e;
+  --myst-color-active: #2dd4bf;
+  --myst-color-active-bg: #14b8a629;
+  --myst-color-active-surface: #0f2928;
+  --myst-color-focus-ring: #2dd4bf;
+  --myst-color-focus-outline: #115e59;
+  --myst-color-accent-text: #99f6e4;
+  --myst-color-accent-surface: #0f2928;
+  --myst-color-accent-surface-border: #115e59;
+  --myst-color-accent-surface-text: #ccfbf1;
+
+  --myst-color-bg: #0b1117;
+  --myst-color-bg-secondary: #101821;
+  --myst-color-surface: #16202b;
+  --myst-color-surface-hover: #1f2d3b;
+  --myst-color-text: #f1f5f9;
+  --myst-color-text-secondary: #cbd5e1;
+  --myst-color-text-tertiary: #94a3b8;
+  --myst-color-prose-body: #cbd5e1;
+  --myst-color-border: #1e2d3d;
+  --myst-color-border-strong: #334155;
+  --myst-color-inverse-bg: #2dd4bf;
+  --myst-color-inverse-text: #0b1117;
+  --myst-color-code: #f472b6;
+
+  --myst-color-info: #38bdf8;
+  --myst-color-info-bg: #0c1f33;
+  --myst-color-info-text: #7dd3fc;
+  --myst-color-tip: #2dd4bf;
+  --myst-color-tip-bg: #0b2625;
+  --myst-color-tip-text: #5eead4;
+}
+
+/* Typography */
+html,
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Top Navigation Bar */
+.myst-top-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--myst-color-border);
+}
+
+.myst-home-link img {
+  height: 2rem;
+  width: 2rem;
+  border-radius: 0.5rem;
+}
+
+.myst-home-link {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Headings & Article Hierarchy */
+.myst-fm-block-title {
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+
+article h2 {
+  letter-spacing: -0.02em;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--myst-color-border);
+  margin-top: 2.25rem;
+}
+
+article h3 {
+  letter-spacing: -0.012em;
+  margin-top: 1.6rem;
+}
+
+article p,
+article li {
+  line-height: 1.72;
+}
+
+/* Inline Code Pills */
+article :not(pre) > code {
+  background-color: var(--myst-color-surface);
+  border: 1px solid var(--myst-color-border);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.38rem;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+/* Sidebar Navigation */
+.myst-primary-sidebar-toc a,
+.myst-primary-sidebar-toc button {
+  border-radius: 0.45rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+/* Cards & Grid Polish (landing page & section cards) */
+.myst-card {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--myst-color-border) !important;
+  background-color: var(--myst-color-bg-secondary) !important;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+a.myst-card:hover,
+.myst-card:has(a):hover {
+  transform: translateY(-2px);
+  border-color: var(--myst-color-primary) !important;
+  box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.22);
+}
+
+.dark a.myst-card:hover,
+.dark .myst-card:has(a):hover {
+  box-shadow: 0 10px 28px -10px rgba(45, 212, 191, 0.18);
+}
+
+/* Prev / Next Pagination Cards */
+.myst-footer-link {
+  border-radius: 0.75rem !important;
+  border-color: var(--myst-color-border) !important;
+  background-color: var(--myst-color-bg-secondary) !important;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.myst-footer-link:hover {
+  border-color: var(--myst-color-primary) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -10px rgba(15, 118, 110, 0.2);
+}
+
+/* Admonitions & Blockquotes */
+article blockquote {
+  border-left: 3px solid var(--myst-color-primary);
+  background-color: var(--myst-color-accent-surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1rem;
+  font-style: normal;
+}
+
+/* Search Bar */
+.myst-search-bar {
+  border-radius: 0.6rem !important;
+  border-color: var(--myst-color-border) !important;
+  background-color: var(--myst-color-bg-secondary) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.myst-search-bar:hover {
+  border-color: var(--myst-color-primary) !important;
+}
+
+/* Site Footer */
+.myst-footer-part {
+  border-top: 1px solid var(--myst-color-border);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  font-size: 0.85rem;
+  color: var(--myst-color-text-tertiary);
+}

@@ -1,7 +1,7 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: The Griffiths Lab Manual
+  title: GriffLab Manual
   subtitle: Culture, workflows, and practical reference for the Whole-Brain Modelling Group
   github: https://github.com/GriffithsLab/griffithslab-manual
   exclude:
@@ -9,6 +9,8 @@ project:
     - AGENTS.md
     - INTERNAL_STRUCTURE.md
     - docs/_templates
+    - docs/_static
+    - docs/_parts
     - internal
   toc:
     - file: docs/index.md
@@ -57,6 +59,21 @@ project:
         - file: docs/contributing/how-to-edit.md
 site:
   template: book-theme
-  title: The Griffiths Lab Manual
+  title: GriffLab Manual
+  actions:
+    - title: grifflab.com
+      url: https://www.grifflab.com/
+    - title: GitHub
+      url: https://github.com/GriffithsLab
   options:
-    logo_text: The Griffiths Lab Manual
+    logo: docs/_static/logo.svg
+    logo_dark: docs/_static/logo-dark.svg
+    logo_alt: Whole-Brain Modelling Group Logo
+    logo_text: GriffLab Manual
+    favicon: docs/_static/favicon.svg
+    style: docs/_static/custom.css
+    outline_maxdepth: 3
+  parts:
+    footer: docs/_parts/footer.md
+    primary_sidebar_footer: docs/_parts/sidebar-footer.md
+

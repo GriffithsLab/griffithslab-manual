@@ -1,0 +1,1 @@
+**GriffLab Manual** · Whole-Brain Modelling Group · Krembil Centre for Neuroinformatics · CAMH · University of Toronto — [grifflab.com](https://www.grifflab.com/) · [GitHub](https://github.com/GriffithsLab)
